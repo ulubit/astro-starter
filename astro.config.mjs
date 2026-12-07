@@ -1,4 +1,3 @@
-// @ts-check
 import { siteConfig } from './src/site.config';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
@@ -46,8 +45,10 @@ export default defineConfig({
   },
 
   vite: {
-    css: {
-      devSourcemap: true, // Enable CSS source maps
-    },
+    dev: {
+      sourcemap: {
+        css: true
+      }
+    }
   }
 });
