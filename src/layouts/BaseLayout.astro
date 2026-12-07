@@ -18,20 +18,21 @@ const {
 	bodyClass, 
 	ogImage, 
 	articleDate,
+	structuredData
 } = Astro.props
 ---
 <!doctype html>
 <html lang={siteConfig.lang}>
 	<head>
-		<BaseHead {title} {description} {ogImage} {articleDate}/>
+		<BaseHead {title} {description} {ogImage} {articleDate} {structuredData} />
 		<slot name="head" />
 	</head>
 
 	<body class:list={[bodyClass]}>
-		<a href="#main-content" class="skip-link">Skip to main content</a>
+		<a href="#main-content" class="skip-link" data-menu-background>Skip to main content</a>
 
 		<Header />
-		<div class:list={["page-layout", pageLayout ? `page-layout--${pageLayout}` : undefined]}>
+		<div class:list={["page-layout", pageLayout ? `page-layout--${pageLayout}` : undefined]} data-menu-background>
 			<slot />
 		</div>
 		<Footer />
