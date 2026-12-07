@@ -70,6 +70,7 @@ import Navigation from "./Navigation.astro";
   
     const navigationToggle = navigationWrapper.querySelector('[data-navigation-toggle]')
     const navigation = navigationWrapper.querySelector('[data-navigation]')
+    const backgroundElements = document.querySelectorAll<HTMLElement>("[data-menu-background]")
   
     if (!(navigationToggle instanceof HTMLButtonElement)) {
       throw new Error("navigation toggle not found")
@@ -96,6 +97,8 @@ import Navigation from "./Navigation.astro";
   
       // Locks page scrolling while the menu is open
       document.body.classList.add("menu-open")
+
+      backgroundElements.forEach(element => element.inert = true)
     }
   
     // Close the full mobile navigation panel
@@ -107,6 +110,8 @@ import Navigation from "./Navigation.astro";
   
       // Restores page scrolling
       document.body.classList.remove("menu-open")
+
+      backgroundElements.forEach(element => element.inert = false)
     }
   
     // Switches between open and closed state
@@ -143,6 +148,11 @@ import Navigation from "./Navigation.astro";
   
       // Closes the mobile panel after link selection
       closeNavigation()
+    }, { signal })
+
+    // navigationToggle width becomes 0 on desktop breakpoint. reference on line 34
+    window.addEventListener("resize", () => {
+      if (isNavigationOpen() && navigationToggle.offsetWidth === 0) closeNavigation()
     }, { signal })
   }
 

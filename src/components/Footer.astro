@@ -3,7 +3,7 @@ import { siteConfig } from "@/site.config"
 
 const buildYear = new Date().getFullYear()
 ---
-<footer class="site-footer">
+<footer class="site-footer" data-menu-background>
   <div class="container">
     <p class="copyright">&copy; <span data-year>{buildYear}</span> | <a href="/" class="link">{ siteConfig.brand.name }</a></p>
     <p class="dev">by <a href={siteConfig.devUrl} class="link">{ siteConfig.dev }</a></p>
@@ -22,7 +22,7 @@ const buildYear = new Date().getFullYear()
     display: flex;
     justify-content: space-between;
     position: relative;
-    z-index: 2;
+    z-index: 1;
     width: 100%;
     max-width: 100%;
   }
