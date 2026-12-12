@@ -62,6 +62,16 @@ export const siteConfig = {
 	dev: 'UluBit',
 	devUrl: "https://ulubit.com",
 
+  theme: {
+    light: {
+      themeColor: "#fafafa",
+      backgroundColor: "#fafafa"
+    },
+    dark: {
+      themeColor: "#171717",
+      backgroundColor: "#171717"
+    }
+  }
 } as const satisfies SiteConfig;
 
 // Used to generate links, currently used in Navigation.astro.

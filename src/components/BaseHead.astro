@@ -1,6 +1,6 @@
 ---
 import { siteConfig } from "@/site.config";
-import type { SiteMeta } from "@/types";
+import type { SiteConfig, SiteMeta, SiteTheme } from "@/types";
 import Analytics from "./Analytics.astro";
 import { Font } from "astro:assets";
 
@@ -16,13 +16,37 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage ? ogImage : "/og-image.jpg", Astro.site).href
+const theme = siteConfig.theme as SiteTheme
+const colors = theme.light ?? theme.dark
 ---
 
 <!-- Charset & Viewport -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+<!-- Color Scheme -->
+<meta
+  name="color-scheme"
+  content={theme.light && theme.dark
+    ? "light dark"
+    : theme.light
+      ? "light"
+      : "dark"}
+/>
+
 <!-- Theme Color -->
+{theme.light && theme.dark && (
+  <meta
+    name="theme-color"
+    content={theme.dark.themeColor}
+    media="(prefers-color-scheme: dark)"
+  />
+)}
+
+<meta
+  name="theme-color"
+  content={colors.themeColor}
+/>
 
 <!-- Analytics -->
 <Analytics />
@@ -73,7 +97,7 @@ const ogImageUrl = new URL(ogImage ? ogImage : "/og-image.jpg", Astro.site).href
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any"/>
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content={siteConfig.brand.shortName} />

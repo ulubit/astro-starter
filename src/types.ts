@@ -28,6 +28,21 @@ export interface SocialLink {
   handle?: string
 }
 
+interface ThemeColors {
+  themeColor: string;
+  backgroundColor: string;
+}
+
+export type SiteTheme =
+  | {
+      light: ThemeColors;
+      dark?: ThemeColors;
+    }
+  | {
+      light?: never;
+      dark: ThemeColors;
+    };
+
 export interface SiteConfig {
   url: string
   
@@ -59,6 +74,8 @@ export interface SiteConfig {
 
 	dev: string
 	devUrl: string;
+
+  theme: SiteTheme
 }
 
 export interface SiteMeta {
