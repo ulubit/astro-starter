@@ -23,7 +23,7 @@ import Navigation from "./Navigation.astro";
 
       transition: transform var(--transition-duration-fast) cubic-bezier(.6,0,.4,1), visibility var(--transition-duration-fast);
 
-      @include at(xl) {
+      @include at(lg) {
         position: static;
         visibility: visible;
         pointer-events: auto;
@@ -35,7 +35,7 @@ import Navigation from "./Navigation.astro";
       position: relative;
       z-index: 1;
 
-      @include at(xl) {
+      @include at(lg) {
         display: none;
       }
     }
@@ -51,7 +51,7 @@ import Navigation from "./Navigation.astro";
   :global(body.menu-open) {
     overflow-y: hidden;
 
-    @include at(xl) {
+    @include at(lg) {
       overflow-y: auto;
     }
   }
